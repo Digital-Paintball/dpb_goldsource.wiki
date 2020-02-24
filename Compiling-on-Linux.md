@@ -35,10 +35,6 @@ You can work via the virtualbox window, or to make it easier to fetch the source
 
 If your cursor is stuck in the window, press right ctrl to unfocus the mouse. 
 
-Chances are if you can SSH to it than it can probably reach the internet, but it doesn't hurt to do a quick test. Type `ping -c 3 www.google.com`.
-
-![image](https://user-images.githubusercontent.com/1215746/75143523-72ba2700-56f5-11ea-8de4-1aba7e813a50.png)
-
 You can type `ls` to view files. By default the source is not packaged with the virtual machine. The files in the `packages` folder are dependencies needed to compile or edit the code.
 
 ![image](https://user-images.githubusercontent.com/1215746/75143681-c593de80-56f5-11ea-9f13-d4aab2e03365.png)
