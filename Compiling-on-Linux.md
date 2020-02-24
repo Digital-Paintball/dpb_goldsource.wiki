@@ -49,3 +49,42 @@ You can logout by typing `exit` and minimize the window. To connect to the virtu
 
 ## Fetching the source
 
+The VM doesn't support modern versions of SSL, so to get around that you need to download the ZIP from a computer that does and use `scp` to transfer it over. 
+
+The commands are fetch the source ZIP, copy it over to the VM, and then SSH to the machine. 
+
+```
+wget https://github.com/Digital-Paintball/dpb_goldsource/archive/master.zip 
+scp -oKexAlgorithms=+diffie-hellman-group1-sha1 -c aes128-cbc master.zip root@<IP_OF_VM>:~/
+ssh -oKexAlgorithms=+diffie-hellman-group1-sha1 -c aes128-cbc root@<IP_OF_VM>
+```
+
+![image](https://user-images.githubusercontent.com/1215746/75145513-5fa95600-56f9-11ea-92a6-8b495c78d97b.png)
+
+And now `unzip master.zip` to unzip the source. You'll see something like:
+
+```
+[root@localhost root]# unzip master.zip 
+Archive:  master.zip
+afe1f1835aa737036b9e59b05f67da17af13d961
+   creating: dpb_goldsource-master/
+  inflating: dpb_goldsource-master/.gitignore  
+  inflating: dpb_goldsource-master/LICENSE.md  
+  inflating: dpb_goldsource-master/README.md  
+   creating: dpb_goldsource-master/cl_dll/
+  inflating: dpb_goldsource-master/cl_dll/GameStudioModelRenderer.cpp  
+  inflating: dpb_goldsource-master/cl_dll/GameStudioModelRenderer.h  
+  inflating: dpb_goldsource-master/cl_dll/Makefile  
+  inflating: dpb_goldsource-master/cl_dll/Makefile.bak  
+  inflating: dpb_goldsource-master/cl_dll/StudioModelRenderer.cpp  
+  inflating: dpb_goldsource-master/cl_dll/StudioModelRenderer.h  
+  ...
+```
+
+## Compiling
+
+Change directory by typing `cd dpb_goldsource-master/dlls`.
+
+
+
+
