@@ -5,7 +5,7 @@ This is more complicated than the Windows and requires a specially prepared virt
   * Putty (SSH Terminal): https://www.putty.org/
   * WinSCP (SCP Utility): https://winscp.net/eng/download.php
   * Git: The git installer on windows comes with a bash terminal and also has SSH software.
-* This VM image: (TODO LINK)
+* This VM image: https://mega.nz/#!rt0jhJQT
 
 ## Starting VM
 
