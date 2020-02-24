@@ -83,8 +83,46 @@ afe1f1835aa737036b9e59b05f67da17af13d961
 
 ## Compiling
 
-Change directory by typing `cd dpb_goldsource-master/dlls`.
+Change directory by typing `cd dpb_goldsource-master/dlls`. 
 
+![image](https://user-images.githubusercontent.com/1215746/75150331-6f7a6780-5704-11ea-991b-60ef53c3710c.png)
 
+Then run `bash build.sh`.
 
+![image](https://user-images.githubusercontent.com/1215746/75150402-933dad80-5704-11ea-8bae-03693c51de25.png)
 
+If there were no errors, you can inspect the library using `readelf pb_i686.so`
+
+```
+[root@localhost dlls]# readelf -h pb_i686.so 
+ELF Header:
+  Magic:   7f 45 4c 46 01 01 01 00 00 00 00 00 00 00 00 00 
+  Class:                             ELF32
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           Intel 80386
+  Version:                           0x1
+  Entry point address:               0x29390
+  Start of program headers:          52 (bytes into file)
+  Start of section headers:          784148 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               52 (bytes)
+  Size of program headers:           32 (bytes)
+  Number of program headers:         3
+  Size of section headers:           40 (bytes)
+  Number of section headers:         26
+  Section header string table index: 25
+```
+
+## Fetching pb_i686.so
+
+You can use `scp` to download the file from the virtual machine.
+
+```
+scp -oKexAlgorithms=+diffie-hellman-group1-sha1 -c aes128-cbc root@<IP_OF_VM>:~/dpb_goldsource-master/dlls/pb_i686.so .
+```
+
+And thats it. Copy the binary to `dpb/dlls` and make sure `liblist.gam` has the property `gamedll_linux` set to the name of the library, for example `pb_i686.so`. 
